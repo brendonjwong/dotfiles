@@ -3,7 +3,7 @@
 # ------------------------------------------------------------------------------
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/$USER/.oh-my-zsh"
+export ZSH="~/.oh-my-zsh"
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
@@ -30,15 +30,11 @@ source $ZSH/oh-my-zsh.sh
 # User configuration
 # ------------------------------------------------------------------------------
 
-# Fix help
-unalias run-help
-autoload run-help
-
 # SSH
 export SSH_KEY_PATH="~/.ssh/rsa_id"
 
 # Pure theme
-fpath+=("$(brew --prefix)/share/zsh/site-functions")
+fpath+=("$(npm root -g)/pure-prompt")
 autoload -U promptinit && promptinit
 prompt pure
 
@@ -68,18 +64,23 @@ if [ -f ~/.zshrc-aliases ]; then
 fi
 
 # Initialize FZF
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+fi
 
 # Put local bin on the PATH
-export PATH="/Users/brendon/.local/bin:$PATH"
+export PATH="~/.local/bin:$PATH"
 
 autoload -U +X bashcompinit && bashcompinit
 autoload -U compinit && compinit
 complete -o nospace -C /usr/local/bin/terraform terraform
 
-# Put the correct version of java on the PATH
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
-
 # Turn off asyncpreempt flag for the golang debugger to prevent performance
 # issues (https://yaleman.org/post/2021/2021-01-01-apple-m1-terraform-and-golang/)
-export GODEBUG=asyncpreemptoff=1
+# export GODEBUG=asyncpreemptoff=1
+
+# Created by `pipx` on 2026-11-03 23:00:21
+export PATH="/home/brendon/.local/bin:$PATH"
+
+# Prefer pipx-installed command-line tools
+export PATH="$HOME/.local/bin:$PATH"
